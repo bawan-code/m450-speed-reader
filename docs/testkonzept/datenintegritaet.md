@@ -1,6 +1,6 @@
 # Testkonzept – Datenintegrität (Person C)
 
-Entwurf der Kapitel 3.3 und 5.3 für das Testkonzept LB2, nach `docs/PLAN-LB2.md` §5.3. Wird in das Word-Dokument übernommen. Die Ausführung (Tester, Datum, Mängelklasse, Mängelbeschreibung) wird nach dem Testlauf ergänzt.
+Entwurf der Kapitel 3.3 und 5.3 für das Testkonzept LB2, nach `docs/PLAN-LB2.md` §5.3. Wird in das Word-Dokument übernommen. Die Ausführung (Tester, Datum, Mängelklasse, Mängelbeschreibung, Screenshot) wird nach dem Testlauf ergänzt.
 
 ---
 
@@ -41,6 +41,7 @@ Alle Tests laufen in der Klasse `DataIntegrityIT` gegen eine echte MySQL-Datenba
 | **Tester / Datum** | |
 | **Mängelklasse** | |
 | **Mängelbeschreibung** | |
+| **Nachweis** | Screenshot des Testlaufs unter der Tabelle (bei einem Mangel: erster Lauf und Nachtest) |
 
 ### T-022 – User mit Sessions löschen
 
@@ -54,6 +55,7 @@ Alle Tests laufen in der Klasse `DataIntegrityIT` gegen eine echte MySQL-Datenba
 | **Tester / Datum** | |
 | **Mängelklasse** | |
 | **Mängelbeschreibung** | |
+| **Nachweis** | Screenshot des Testlaufs unter der Tabelle (bei einem Mangel: erster Lauf und Nachtest) |
 
 ### T-023 – Eindeutiges Bookmark pro User und Text
 
@@ -67,6 +69,7 @@ Alle Tests laufen in der Klasse `DataIntegrityIT` gegen eine echte MySQL-Datenba
 | **Tester / Datum** | |
 | **Mängelklasse** | |
 | **Mängelbeschreibung** | |
+| **Nachweis** | Screenshot des Testlaufs unter der Tabelle (bei einem Mangel: erster Lauf und Nachtest) |
 
 ### T-024 – Daten kommen unverändert zurück
 
@@ -80,6 +83,7 @@ Alle Tests laufen in der Klasse `DataIntegrityIT` gegen eine echte MySQL-Datenba
 | **Tester / Datum** | |
 | **Mängelklasse** | |
 | **Mängelbeschreibung** | |
+| **Nachweis** | Screenshot des Testlaufs unter der Tabelle (bei einem Mangel: erster Lauf und Nachtest) |
 
 ### T-025 – Ungültige Werte direkt in der DB
 
@@ -93,3 +97,4 @@ Alle Tests laufen in der Klasse `DataIntegrityIT` gegen eine echte MySQL-Datenba
 | **Tester / Datum** | |
 | **Mängelklasse** | |
 | **Mängelbeschreibung** | |
+| **Nachweis** | Screenshot des Testlaufs unter der Tabelle (bei einem Mangel: erster Lauf und Nachtest) |

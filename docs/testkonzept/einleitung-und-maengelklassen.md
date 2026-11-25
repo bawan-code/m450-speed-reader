@@ -43,4 +43,6 @@ Die festgestellten Mängel bzw. nicht erfüllten Anforderungen (Erwartungen) wer
 | 3 | schwerer Mangel | Verwendung ist noch möglich, Brauchbarkeit ist stark verringert |
 | 4 | kritischer Mangel | Unbrauchbar; wesentliche Funktionalität ist nicht gegeben; Betrieb ist nicht verantwortbar (z.B. sicherheitsspezifisch) |
 
-**Vorgehen bei einem Mangel:** Wird bei einem Testfall ein Mangel festgestellt, werden das tatsächliche Ergebnis, die Fehlermeldung und die Mängelklasse des ersten Testlaufs dokumentiert. Wird der Mangel behoben, wird der Test wiederholt und der Nachtest im selben Testfall festgehalten («Nachtest am …: bestanden, Mängelklasse 0»). Ein Mangel, der nicht behoben wird, bleibt mit seiner Klasse dokumentiert.
+**Nachweis:** Jeder Testlauf wird mit einem Screenshot belegt, auf dem die Test-ID und das Ergebnis (bestanden / fehlgeschlagen) sichtbar sind. Der Screenshot steht direkt unter dem jeweiligen Testfall.
+
+**Vorgehen bei einem Mangel:** Wird bei einem Testfall ein Mangel festgestellt, werden das tatsächliche Ergebnis, die Fehlermeldung, die Mängelklasse und ein Screenshot des ersten Testlaufs dokumentiert. Wird der Mangel behoben, wird der Test wiederholt und der Nachtest mit einem zweiten Screenshot im selben Testfall festgehalten («Nachtest am …: bestanden, Mängelklasse 0»). Ein Mangel, der nicht behoben wird, bleibt mit seiner Klasse dokumentiert.
