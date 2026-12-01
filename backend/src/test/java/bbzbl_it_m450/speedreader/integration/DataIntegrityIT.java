@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.time.LocalDateTime;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.dao.DataAccessException;
@@ -109,7 +110,10 @@ class DataIntegrityIT extends AbstractMySqlIT {
         assertThat(loadedSession.getDate()).isEqualTo(date);
     }
 
+    // Known defect, deliberately not fixed (teacher: test and explain only). The red run is commit 9ad076b
+    // and docs/testkonzept/screenshots/T-025.png. Remove @Disabled to see it fail again.
     @Test
+    @Disabled("T-025: bekannter Mangel, Klasse 2, nicht behoben – siehe Testkonzept 5.3")
     @DisplayName("T-025 Ungültige Werte direkt in der DB")
     void invalidValuesWrittenPastTheApplicationAreRejected() {
         // Vorbedingung: ein Benutzer und ein Text
