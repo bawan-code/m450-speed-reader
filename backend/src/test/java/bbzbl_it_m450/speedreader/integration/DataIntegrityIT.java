@@ -9,6 +9,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.dao.DataIntegrityViolationException;
 
+import bbzbl_it_m450.speedreader.model.Bookmark;
 import bbzbl_it_m450.speedreader.model.ReadingSession;
 import bbzbl_it_m450.speedreader.model.Text;
 import bbzbl_it_m450.speedreader.model.User;
@@ -56,5 +57,25 @@ class DataIntegrityIT extends AbstractMySqlIT {
         // Schritt 2: Benutzer und Sitzung sind weiterhin vorhanden
         assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM users WHERE id = ?", Integer.class, user.getId())).isEqualTo(1);
         assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM reading_sessions WHERE id = ?", Integer.class, session.getId())).isEqualTo(1);
+    }
+
+    @Test
+    @DisplayName("T-023 Eindeutiges Bookmark pro User und Text")
+    void secondBookmarkForSameUserAndTextIsRejected() {
+        // Vorbedingung: ein Lesezeichen für Benutzer und Text
+        User user = createUser();
+        Text text = createText(100);
+        bookmarks.save(Bookmark.builder().user(user).text(text).wordPosition(30).build());
+
+        // Schritt 1: ein zweites Lesezeichen für dieselbe Kombination speichern
+        assertThatThrownBy(() -> bookmarks.save(Bookmark.builder().user(user).text(text).wordPosition(80).build()))
+                .isInstanceOf(DataIntegrityViolationException.class)
+                .hasMessageContaining("uk_bookmarks_user_text");
+
+        // Schritt 2: es gibt weiterhin genau 1 Lesezeichen (das erste, Position 30)
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM bookmarks WHERE user_id = ? AND text_id = ?",
+                Integer.class, user.getId(), text.getId())).isEqualTo(1);
+        assertThat(jdbc.queryForObject("SELECT word_position FROM bookmarks WHERE user_id = ? AND text_id = ?",
+                Integer.class, user.getId(), text.getId())).isEqualTo(30);
     }
 }
