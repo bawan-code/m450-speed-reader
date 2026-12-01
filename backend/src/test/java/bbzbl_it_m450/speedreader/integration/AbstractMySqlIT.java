@@ -3,6 +3,7 @@ package bbzbl_it_m450.speedreader.integration;
 import java.util.concurrent.atomic.AtomicLong;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
@@ -26,6 +27,7 @@ import bbzbl_it_m450.speedreader.repository.UserRepository;
  */
 @SpringBootTest
 @ActiveProfiles("test")
+@ExtendWith(TestResultPrinter.class)
 public abstract class AbstractMySqlIT {
 
     // Singleton container: started once for ALL IT classes, stopped by Testcontainers at JVM end.
