@@ -24,7 +24,7 @@ Read the plan of the assessment you are working on before implementing anything.
 The two kinds of test live side by side; the class name decides the rules:
 
 - **`*Test` (LB1):** `@ExtendWith(MockitoExtension.class)`, no Spring context, no database – PIT runs them many times. Never `@SpringBootTest` or `@DataJpaTest` here.
-- **`*IT` (LB2):** real database, no repository mocks. Setup, contracts and test IDs → `docs/PLAN-LB2.md` §2–4. Not yet built (Phase 0, §3) – check the code before assuming it exists.
+- **`*IT` (LB2):** real database, no repository mocks. Setup, contracts and test IDs → `docs/PLAN-LB2.md` §2–4. Every IT extends `integration/AbstractMySqlIT` (shared MySQL container, empty tables before each test). Never make an IT `@Transactional` – the test rollback would hide the commit/rollback behaviour under test.
 
 ## Commands
 
@@ -35,11 +35,15 @@ Run from `backend/` (use `mvnw.cmd` on Windows, `./mvnw` elsewhere):
 ./mvnw test -Dtest=ReadingPlanCalculatorTest             # one test class
 ./mvnw test -Dtest=ReadingPlanCalculatorTest#methodName  # one test method
 ./mvnw org.pitest:pitest-maven:mutationCoverage          # PIT mutation testing (run after `test`)
+./mvnw verify                                            # unit + integration tests (Docker must be running)
+./mvnw verify -Dtest=none -Dsurefire.failIfNoSpecifiedTests=false -Dit.test=DataIntegrityIT   # one IT class only
 ```
+
+Local MySQL for starting the app by hand: `docker compose up -d` in the repo root (port 3307, user/password `speedreader`).
 
 PIT report: `backend/target/pit-reports/index.html` (non-timestamped, HTML + XML).
 
-CI: `.github/workflows/ci.yml` runs `test` and PIT on every push/PR and uploads the PIT report as the `pit-report` artifact.
+CI: `.github/workflows/ci.yml` runs `verify` (unit + integration tests) and PIT on every push/PR and uploads the `pit-report` and `integration-test-report` artifacts.
 
 ## Stack and constraints
 
