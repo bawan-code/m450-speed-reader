@@ -37,7 +37,10 @@ Run from `backend/` (use `mvnw.cmd` on Windows, `./mvnw` elsewhere):
 ./mvnw org.pitest:pitest-maven:mutationCoverage          # PIT mutation testing (run after `test`)
 ./mvnw verify                                            # unit + integration tests (Docker must be running)
 ./mvnw verify -Dtest=none -Dsurefire.failIfNoSpecifiedTests=false -Dit.test=DataIntegrityIT   # one IT class only
+./mvnw surefire-report:failsafe-report-only              # HTML report of the last IT run (run `clean verify` first)
 ```
+
+IT report: `backend/target/reports/failsafe.html` – every test with its `@DisplayName` (test ID) and result. Screenshot source for the Testkonzept.
 
 Local MySQL for starting the app by hand: `docker compose up -d` in the repo root (port 3307, user/password `speedreader`).
 
