@@ -78,4 +78,33 @@ class DataIntegrityIT extends AbstractMySqlIT {
         assertThat(jdbc.queryForObject("SELECT word_position FROM bookmarks WHERE user_id = ? AND text_id = ?",
                 Integer.class, user.getId(), text.getId())).isEqualTo(30);
     }
+
+    @Test
+    @DisplayName("T-024 Daten kommen unverändert zurück")
+    void dataComesBackUnchanged() {
+        // Vorbedingung: ein Benutzer
+        User user = createUser();
+
+        // Schritt 1: Text mit Umlauten und Emoji und 100 000 Wörtern speichern
+        String content = "Grüezi Zürich – ß 📚" + " wort".repeat(99_995);   // 5 + 99 995 = 100 000 Wörter
+        Text text = texts.save(Text.builder().title("Grüezi Zürich – ß 📚").content(content).wordCount(100_000).build());
+
+        // Schritt 2: Session mit festem Datum speichern (bis auf die Mikrosekunde)
+        LocalDateTime date = LocalDateTime.of(2026, 12, 1, 10, 15, 30, 123_456_000);
+        ReadingSession session = sessions.save(ReadingSession.builder()
+                .user(user).text(text)
+                .wpm(300).wordsRead(50).durationSeconds(120)
+                .date(date)
+                .build());
+
+        // Schritt 3: Text und Session neu aus der Datenbank laden
+        Text loadedText = texts.findById(text.getId()).orElseThrow();
+        ReadingSession loadedSession = sessions.findById(session.getId()).orElseThrow();
+
+        // Inhalt Zeichen für Zeichen gleich, Länge gleich, Datum ohne Verschiebung
+        assertThat(loadedText.getTitle()).isEqualTo("Grüezi Zürich – ß 📚");
+        assertThat(loadedText.getContent()).hasSameSizeAs(content).isEqualTo(content);
+        assertThat(loadedText.getContent().split(" ")).hasSize(100_000);
+        assertThat(loadedSession.getDate()).isEqualTo(date);
+    }
 }
