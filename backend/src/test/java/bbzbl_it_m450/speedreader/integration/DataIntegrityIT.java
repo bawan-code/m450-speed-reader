@@ -3,11 +3,15 @@ package bbzbl_it_m450.speedreader.integration;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.time.LocalDateTime;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.dao.DataIntegrityViolationException;
 
+import bbzbl_it_m450.speedreader.model.ReadingSession;
 import bbzbl_it_m450.speedreader.model.Text;
+import bbzbl_it_m450.speedreader.model.User;
 
 /**
  * LB2 focus area 3: Datenintegrität (person C).
@@ -30,5 +34,27 @@ class DataIntegrityIT extends AbstractMySqlIT {
 
         // Schritt 2: reading_sessions enthält 0 Zeilen
         assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM reading_sessions", Integer.class)).isZero();
+    }
+
+    @Test
+    @DisplayName("T-022 User mit Sessions löschen")
+    void userWithSessionsCannotBeDeleted() {
+        // Vorbedingung: ein Benutzer mit einer Lesesitzung
+        User user = createUser();
+        Text text = createText(100);
+        ReadingSession session = sessions.save(ReadingSession.builder()
+                .user(user).text(text)
+                .wpm(300).wordsRead(50).durationSeconds(120)
+                .date(LocalDateTime.of(2026, 12, 1, 10, 0))
+                .build());
+
+        // Schritt 1: users.deleteById(userId) aufrufen
+        assertThatThrownBy(() -> users.deleteById(user.getId()))
+                .isInstanceOf(DataIntegrityViolationException.class)
+                .hasMessageContaining("fk_reading_sessions_user");
+
+        // Schritt 2: Benutzer und Sitzung sind weiterhin vorhanden
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM users WHERE id = ?", Integer.class, user.getId())).isEqualTo(1);
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM reading_sessions WHERE id = ?", Integer.class, session.getId())).isEqualTo(1);
     }
 }
