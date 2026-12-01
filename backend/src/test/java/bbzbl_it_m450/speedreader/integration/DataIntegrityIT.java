@@ -7,6 +7,7 @@ import java.time.LocalDateTime;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.springframework.dao.DataAccessException;
 import org.springframework.dao.DataIntegrityViolationException;
 
 import bbzbl_it_m450.speedreader.model.Bookmark;
@@ -106,5 +107,23 @@ class DataIntegrityIT extends AbstractMySqlIT {
         assertThat(loadedText.getContent()).hasSameSizeAs(content).isEqualTo(content);
         assertThat(loadedText.getContent().split(" ")).hasSize(100_000);
         assertThat(loadedSession.getDate()).isEqualTo(date);
+    }
+
+    @Test
+    @DisplayName("T-025 Ungültige Werte direkt in der DB")
+    void invalidValuesWrittenPastTheApplicationAreRejected() {
+        // Vorbedingung: ein Benutzer und ein Text
+        User user = createUser();
+        Text text = createText(100);
+
+        // Schritt 1: per SQL eine Session mit comprehension_score = 150 und wpm = 5 einfügen (an der Anwendung vorbei)
+        // Fachliche Grenzen (WpmLimits, ReadingSessionService): WPM 60–1500, Score 0–100
+        assertThatThrownBy(() -> jdbc.update(
+                "INSERT INTO reading_sessions (user_id, text_id, wpm, words_read, duration_seconds, comprehension_score) VALUES (?, ?, ?, ?, ?, ?)",
+                user.getId(), text.getId(), 5, 50, 120, 150))
+                .isInstanceOf(DataAccessException.class);
+
+        // Schritt 2: reading_sessions enthält 0 Zeilen
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM reading_sessions", Integer.class)).isZero();
     }
 }
