@@ -263,18 +263,19 @@ For **every** test case the "Ausführung" part of the template table is filled:
 | Mängelklasse | 0–4 (template table, chapter 4) |
 | Mängelbeschreibung | for class 0: "Keine. Ergebnis entspricht der Erwartung." – otherwise: what happened, the error message, why this class |
 
-Evidence (the rubric wants traceable results):
+Evidence – the teacher wants screenshots as proof (slides 408: "Fügen Sie **immer** Screenshots … bei"):
 
-- Screenshot of the IntelliJ test run for your class (green/red per test ID), **or** the lines from `target/failsafe-reports/*.txt`.
-- For failures: the relevant part of the stack trace / log (e.g. `DataIntegrityViolationException: Duplicate entry '1-1' for key ...`).
+- **A screenshot for every test case**, required: the test run (IntelliJ or terminal) with the test ID and green/red visible. Put it under the test case table in the document.
+- For a defect: **two screenshots** – the red first run and the green re-test.
+- In addition, never instead: for failures the relevant part of the stack trace / log (e.g. `DataIntegrityViolationException: Duplicate entry '1-1' for key ...`), or the lines from `target/failsafe-reports/*.txt`.
 - Link to the green CI run on `main` (B provides it).
 
 **When a test finds a defect** (planned: T-014, T-025 – maybe others):
 
 1. Commit the test on your branch with the red result (`test: T-014 rollback when bookmark save fails (fails: no transaction)`).
-2. Document the **first run**: actual result, error message, defect class.
+2. Document the **first run**: actual result, error message, defect class, **screenshot of the red run**.
 3. Fix in a **separate commit** (`fix: make recordSession transactional`).
-4. Run again and document the **re-test** in the same table: "Nachtest am …: bestanden, Mängelklasse 0".
+4. Run again and document the **re-test** in the same table: "Nachtest am …: bestanden, Mängelklasse 0", with a **screenshot of the green run**.
 5. Only merge when the branch is green.
 
 A defect we decide **not** to fix stays documented with its class, and the test gets `@Disabled("T-0xx: known defect, class 1, see Testkonzept")` so `main` stays green.
@@ -314,7 +315,7 @@ Internal deadline: document complete **two days before** the official deadline, 
 - [ ] 15 test cases, IDs unique (T-001–005, T-011–015, T-021–025), each with description, precondition, steps, expected result.
 - [ ] Every test case executed: tester, date, defect class, defect description filled.
 - [ ] Found defects documented with first run + fix + re-test.
-- [ ] Screenshots / log excerpts included and readable.
+- [ ] A screenshot under every test case (two for a defect: first run + re-test), readable; log excerpts where they help.
 - [ ] PDF named `M450_LB2_<Klasse>_<Name1>_<Name2>_<Name3>.pdf`, e-mail subject `M450 LB2 <Klasse>`, CC the team.
 
 **Code**

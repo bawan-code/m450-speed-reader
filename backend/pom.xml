@@ -110,6 +110,13 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-failsafe-plugin</artifactId>
+				<configuration>
+					<!-- Test names in the XML report (CI artifact integration-test-report) are the @DisplayName with
+					     the test ID ("T-021 ..."), not the method name. Only changes the report, not the tests. -->
+					<statelessTestsetReporter implementation="org.apache.maven.plugin.surefire.extensions.junit5.JUnit5Xml30StatelessReporter">
+						<usePhrasedTestCaseMethodName>true</usePhrasedTestCaseMethodName>
+					</statelessTestsetReporter>
+				</configuration>
 				<executions>
 					<execution>
 						<goals>
