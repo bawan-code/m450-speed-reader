@@ -8,6 +8,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import bbzbl_it_m450.speedreader.common.ResourceNotFoundException;
 import bbzbl_it_m450.speedreader.model.Bookmark;
@@ -41,6 +42,8 @@ public class ReadingSessionService {
         this.clock = clock;
     }
 
+    // One transaction: the session and the bookmark are saved together or not at all (T-014).
+    @Transactional
     public ReadingSession recordSession(RecordSessionRequest request) {
         validate(request);
 
@@ -81,6 +84,7 @@ public class ReadingSessionService {
         return sessions.findByUserIdOrderByDateDesc(userId);
     }
 
+    @Transactional
     public void deleteSession(Long sessionId) {
         if (!sessions.existsById(sessionId)) {
             throw new ResourceNotFoundException("Reading session not found: " + sessionId);
