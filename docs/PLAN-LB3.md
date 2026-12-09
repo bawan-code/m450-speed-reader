@@ -74,7 +74,7 @@ The tools should show: linear growth (JMH, JUnit), but a high cost per word, and
 
 `createPlan` calls `core()` three times per word, so one such word of 16 000 characters costs about 2.4 s. Realistic texts don't trigger it (dot leaders in a table of contents are ~50 characters), but an uploaded text can: this is the pattern behind **ReDoS** (regular expression denial of service). The realistic `TextGenerator` (S1) can never find it – that is why we need S2.
 
-Fixing both (§5) gives a before/after comparison – the assignment counts found weaknesses as a "big advantage".
+Finding them is what counts – the assignment calls found weaknesses a "big advantage"; fixing them is **not required**. A fix (§5, optional) would add a before/after comparison.
 
 ---
 
@@ -116,7 +116,7 @@ Each owner documents for their tool (criterion 5 "Einsatz der Tools"): setup ste
 - Per input size: run `createPlan` several times, measure each run with `System.nanoTime()`, report the first run and the median of the rest (shows the JIT warm-up effect that JMH handles for us).
 - **Complexity assertion:** `time(10n) / time(n)` must stay clearly below 100 (a quadratic algorithm would give ≈ 100, a linear one ≈ 10). Choose the limit with the measured values, e.g. `< 30`, and explain it.
 - `assertTimeout(Duration.ofSeconds(…), …)` for 1 000 000 words as a time budget.
-- **S2 assertion:** `time(2m) / time(m)` must stay below e.g. `3` (linear ≈ 2, quadratic ≈ 4). This test is **red on the original code** and green after the fix (§5) – the same red → fix → green history as in LB2.
+- **S2 assertion:** `time(2m) / time(m)` must stay below e.g. `3` (linear ≈ 2, quadratic ≈ 4). This test is **red on the original code**. Without the fix it stays `@Disabled` with the reason, as a documented defect (like T-025 in LB2); with the optional fix (§5) it turns green.
 - Output: table per size, ratio between neighbouring sizes, screenshot of the test run.
 
 ### 3.3 VisualVM (C)
@@ -141,7 +141,7 @@ Each owner documents for their tool (criterion 5 "Einsatz der Tools"): setup ste
 | K4 | Setup effort | 10 % | Time from zero to the first valid result incl. pom changes (stopwatch, by the tool owner): 5 = < 15 min, 4 = 15–30 min, 3 = 30–60 min, 2 = 1–2 h, 1 = > 2 h |
 | K5 | Integration into build / CI | 10 % | 5 = one Maven command, headless, result as a file (JSON / XML), 4 = headless with Maven, result only in the console, 3 = headless, but needs extra setup (plugin, own runner class), 2 = headless only with a workaround (e.g. a command-line profiler instead of the GUI), 1 = only by hand with a GUI |
 | K6 | Usability / learning curve | 10 % | Sources needed for the first valid result: 5 = the official quickstart only, 4 = quickstart + one more source, 3 = a full tutorial, 2 = several sources and trial and error, 1 = needs deep knowledge (e.g. JVM internals) to read the result correctly |
-| K7 | Finds the weakness | 15 % | Which of these does the tool show for S2: (a) the quadratic growth in numbers, (b) the cause (regex backtracking in `core()`), (c) the improvement after the fix? 5 = all three, 4 = two incl. (b), 3 = two without (b), 2 = one, 1 = none |
+| K7 | Finds the weakness | 15 % | Which of these does the tool show for S2: (a) the quadratic growth in numbers, (b) the cause (regex backtracking in `core()`), (c) a check that stays in the project and flags it again (failing test or benchmark)? 5 = all three, 4 = two incl. (b), 3 = two without (b), 2 = one, 1 = none |
 
 Weights are a **proposal** – decide them together before the first measurement. Every score 1–5 is defined, so two people scoring alone arrive at the same number. K2 and K3 describe what a tool is built for (JMH resp. VisualVM will win them); K7 scores the *result* on our code instead, so the matrix isn't decided by the choice of criteria alone.
 
@@ -155,7 +155,9 @@ Licence/cost is **not** a criterion: all three tools are free, so it wouldn't ch
 
 ---
 
-## 5. Find and fix the weakness (A)
+## 5. Fix the weaknesses (A) – optional, only if there is time
+
+Not required by the assignment (§1). Decide in the group after the baseline measurements; everything below applies only if we do it.
 
 After all three tools have measured the **original** code (baseline):
 
@@ -180,20 +182,20 @@ Expected: W1 changes the constant factor – S1 stays linear but lower. W2 chang
 |---|---|---|---|
 | Setup | review Phase 0 0.5 h | Phase 0 1.5 h | review Phase 0 0.5 h |
 | Tool | JMH 4.5 h | JUnit timing 3.5 h | VisualVM 3.5 h |
-| Fix + re-measure | fix 3 h, JMH again 0.5 h | JUnit again 0.5 h | VisualVM again 0.5 h |
+| Optional: fix + re-measure | fix 3 h, JMH again 0.5 h | JUnit again 0.5 h | VisualVM again 0.5 h |
 | Document | ch. Programmcode 1.5 h, JMH chapter 1.5 h | criteria + matrix 3 h, JUnit chapter 1.5 h | ch. Schwerpunkt + Toolauswahl 1.5 h, comparison 2.5 h, VisualVM chapter 1.5 h, structure + PDF 1.5 h |
 | Reflection | 1 h | 1 h | 1 h |
 | Reviews | review C's PR 0.5 h | review A's PR 0.5 h | review B's PR 0.5 h |
-| **Total** | **≈ 13 h** | **≈ 12 h** | **≈ 13 h** |
+| **Total** | **≈ 9.5 h** (+ 3.5 h with fix) | **≈ 11 h** (+ 0.5 h) | **≈ 12.5 h** (+ 0.5 h) |
 
-### 6.1 Person A – JMH, code under test, fix
+### 6.1 Person A – JMH, code under test, optional fix
 
-**Owned files:** `complexity/CreatePlanBenchmark.java`, `complexity/BenchmarkRunner.java`, JMH part of `pom.xml`, `service/ReadingPlanCalculator.java` (fix).
+**Owned files:** `complexity/CreatePlanBenchmark.java`, `complexity/BenchmarkRunner.java`, JMH part of `pom.xml`, `service/ReadingPlanCalculator.java` (only with the optional fix).
 
 - [ ] A1 Branch `feature/a-lb3-jmh`. Set up JMH (§3.1), baseline run for both series (S1, S2), save the JSON.
 - [ ] A2 Charts time vs. input size (log-log) for S1 and S2, table with ± error.
-- [ ] A3 Fix W1 and W2 (§5), two commits, separate branch and PR.
-- [ ] A4 JMH after the fix, before/after table.
+- [ ] A3 *Optional:* fix W1 and W2 (§5), two commits, separate branch and PR.
+- [ ] A4 *Optional:* JMH after the fix, before/after table.
 - [ ] A5 Document: chapter "Auswahl des Programmcodes" (§1 as draft), chapter "JMH" (setup, run, results, screenshots), paragraph "why JMH" for the tool selection.
 - [ ] A6 Reflection 1 (§8).
 - [ ] A7 PRs → C reviews → merge.
@@ -205,7 +207,7 @@ Expected: W1 changes the constant factor – S1 stays linear but lower. W2 chang
 - [ ] B1 Phase 0 (§2).
 - [ ] B2 Draft the criteria (§4) and agree on them with A and C **before** the first measurement.
 - [ ] B3 Branch `feature/b-lb3-junit-timing`. Timing test (§3.2), baseline run, table, screenshot.
-- [ ] B4 JUnit timing after A's fix, before/after table.
+- [ ] B4 *Optional:* JUnit timing after A's fix, before/after table.
 - [ ] B5 Organise the scoring: all three score all tools alone, then compare and agree; fill the decision matrix with a reason per cell.
 - [ ] B6 Document: chapter "Evaluierungskriterien", chapter "Entscheidungsmatrix", chapter "JUnit 5", paragraph "why JUnit" for the tool selection.
 - [ ] B7 Reflection 2 (§8).
@@ -216,7 +218,7 @@ Expected: W1 changes the constant factor – S1 stays linear but lower. W2 chang
 **Owned files:** `complexity/ProfilingHarness.java`, the document (structure, final PDF).
 
 - [ ] C1 Branch `feature/c-lb3-visualvm`. Harness (§3.3), baseline profile, screenshots of hot spots and call tree.
-- [ ] C2 VisualVM after A's fix: do the hot spots disappear (S1 and S2 mode)?
+- [ ] C2 *Optional:* VisualVM after A's fix: do the hot spots disappear (S1 and S2 mode)?
 - [ ] C3 Document: chapter "Auswahl des Testschwerpunkts" (why time complexity and not performance/system integration: no REST layer for load tests, system integration overlaps with LB2, the calculator's input size is easy to scale), chapter "Auswahl der Tools" (intro + the three paragraphs from A, B, C), chapter "VisualVM".
 - [ ] C4 Chapter "Vergleich der Tools": per criterion, how the three tools differ, with numbers from the measurements – not only the scores.
 - [ ] C5 Final pass: structure, numbering, screenshots readable, table of contents, consistent terms.
@@ -235,7 +237,7 @@ Expected: W1 changes the constant factor – S1 stays linear but lower. W2 chang
 5. Evaluierungskriterien – K1–K7 with reason, weight, scale (B)
 6. Messumgebung – machine, versions, input sizes, test data (B, from Phase 0)
 7. Einsatz der Tools – 7.1 JMH (A), 7.2 JUnit 5 (B), 7.3 VisualVM (C): setup, run, results, screenshots
-8. Gefundene Schwachstellen (W1, W2) und Optimierung – before/after per tool (A)
+8. Gefundene Schwachstellen (W1, W2) – with the optional fix also Optimierung, before/after per tool (A)
 9. Entscheidungsmatrix (B)
 10. Vergleich der Tools (C)
 11. Fazit – which tool for which purpose
@@ -249,7 +251,7 @@ The rubric wants three **well-founded** reflections with **different** focus. Ea
 
 | Person | Focus | Questions to answer |
 |---|---|---|
-| A | **Measuring correctly** | Why are naïve measurements misleading (JIT warm-up, garbage collector, dead-code elimination)? What did JMH do differently? What did the fix show? |
+| A | **Measuring correctly** | Why are naïve measurements misleading (JIT warm-up, garbage collector, dead-code elimination)? What did JMH do differently? (With the fix: what did it show?) |
 | B | **Tools in the development process** | Which tool would we put into CI, which only use by hand, and why? What did the criteria and the matrix help with, where were they hard to score objectively? |
 | C | **Theory vs. practice of time complexity** | Did the measurements confirm O(n) for S1? Why did realistic test data miss the quadratic case, and what made us find it? What does Big-O not tell you (constant factor W1 vs. complexity class W2)? |
 
@@ -266,7 +268,7 @@ The rubric wants three **well-founded** reflections with **different** focus. Ea
 
 - `main` is always green (unit tests, ITs, PIT 100 %).
 - Branches: `chore/b-…`, `feature/a-…`, `feature/b-…`, `feature/c-…`. Create them **without** tracking `origin/main`: `git switch -c <branch> --no-track origin/main`.
-- Reviews: A → C, B → A, C → B. Merge commits, no squash (keeps the before/after history of the fix).
+- Reviews: A → C, B → A, C → B. Merge commits, no squash (keeps the before/after history of the optional fix).
 - Conflict hot spot: `pom.xml` – A adds JMH, B adds the surefire exclusion. Do them in separate PRs and merge `main` before opening the second.
 - Benchmarks and timing tests **don't run in CI** (too slow, and shared CI machines give noisy numbers). Measurements happen on the agreed measuring machine.
 
@@ -282,7 +284,7 @@ The rubric wants three **well-founded** reflections with **different** focus. Ea
 - [ ] Use of each tool documented step by step: setup, command, raw results, screenshots.
 - [ ] Decision matrix filled with scores, weights, totals and a reason per cell.
 - [ ] Comparison per criterion with numbers from our measurements.
-- [ ] Both weaknesses (W1 constant factor, W2 quadratic), the fix and before/after for S1 and S2 documented.
+- [ ] Both weaknesses (W1 constant factor, W2 quadratic) documented with measurements for S1 and S2 (with the fix: before/after).
 - [ ] Three reflections with different focus (A, B, C).
 - [ ] Mention tools used at work (Helvetia / employers of A and C), if any, and why they are used there.
 - [ ] PDF `M450_LB3_<Klasse>_<Name1>_<Name2>_<Name3>.pdf`, sent at the latest 45 min before the end of the last lesson.
