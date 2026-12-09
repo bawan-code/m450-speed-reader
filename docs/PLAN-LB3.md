@@ -2,7 +2,7 @@
 
 Three people (**A** = Bawan, **B** = Noam, **C** = Michael) evaluate three tools for automated testing with the focus **time complexity**: how does the runtime of our code grow with the size of the input?
 
-**Product:** a documentation (German) with tool selection, evaluation criteria, executed measurements, decision matrix, comparison and three reflections, sent as PDF, plus a **presentation** (§9, date open).
+**Product:** a documentation (German) with tool selection, evaluation criteria, executed measurements, decision matrix, comparison and three reflections, sent as PDF. Presentation: not decided yet (§9).
 **Deadline:** at the latest **45 minutes before the end of the last lesson**. Late delivery costs 0.4 grade points per started 24 h.
 **File name:** `M450_LB3_<Klasse>_<Name1>_<Name2>_<Name3>.pdf`, e-mail to `a.buytenhuijs@bbzbl-it.ch`, subject `M450 LB3 <Klasse>`, CC the other two.
 
@@ -17,9 +17,7 @@ Three people (**A** = Bawan, **B** = Noam, **C** = Michael) evaluate three tools
 | 7 | Comparison of the tools along the criteria, detailed | 3 | C |
 | 8 | Documentation clear and well structured | 3 | C |
 | 9 | Three reflections with different focus | 3 | one per person (§8) |
-| 10 | Presentation: depth and accuracy of the content | 1 | all (§9) |
-| 11 | Presentation: clarity, easy to follow | 1 | all (§9) |
-| 12 | Presentation technique | 1 | all (§9) |
+| 10–12 | Presentation: content, clarity, technique | 1 each | open (§9) |
 
 **Decisions (2026-12-09):**
 
@@ -186,8 +184,7 @@ Expected: W1 changes the constant factor – S1 stays linear but lower. W2 chang
 | Document | ch. Programmcode 1.5 h, JMH chapter 1.5 h | criteria + matrix 3 h, JUnit chapter 1.5 h | ch. Schwerpunkt + Toolauswahl 1.5 h, comparison 2.5 h, VisualVM chapter 1.5 h, structure + PDF 1.5 h |
 | Reflection | 1 h | 1 h | 1 h |
 | Reviews | review C's PR 0.5 h | review A's PR 0.5 h | review B's PR 0.5 h |
-| Presentation | slides + rehearsal 1.5 h | slides + rehearsal 1.5 h | slides + rehearsal 1.5 h |
-| **Total** | **≈ 14.5 h** | **≈ 13.5 h** | **≈ 14.5 h** |
+| **Total** | **≈ 13 h** | **≈ 12 h** | **≈ 13 h** |
 
 ### 6.1 Person A – JMH, code under test, fix
 
@@ -258,16 +255,10 @@ The rubric wants three **well-founded** reflections with **different** focus. Ea
 
 ---
 
-## 9. Presentation
+## 9. Presentation (not decided yet)
 
-The rubric gives 9 of 81 points for it (3 criteria × weight 1). Without it the best possible grade is about 5.4.
-
-- **When:** before the documentation is finished, **not in the last week** (slides from the teacher), and before the last lesson at the latest. Date: §12.
-- **Content:** comparison of the three tools (the alternative – one tool in depth – doesn't fit a team of three).
-- **Storyline (draft):** "linear on paper, quadratic in practice": what is time complexity → our code and the expected O(n) → the long word that breaks it (W2) → one block per tool: setup, what it showed, its limits → the fix, before/after → decision matrix and result.
-- **Who:** each person presents their own tool (A: JMH, B: JUnit + criteria and matrix, C: introduction, VisualVM, result).
-- **Length:** about 10 minutes, ask the teacher if there is a limit.
-- **Rubric:** depth and accuracy (numbers from our measurements, not only claims), clarity (one message per slide, same charts as in the document), technique (rehearsed once together, timed).
+- **Facts:** 9 of 81 points (3 criteria × weight 1); without it the best possible grade is about 5.4. It must happen before the documentation is finished, not in the last week, and before the last lesson.
+- **Suggestion, to discuss in the group:** compare the three tools, each person presents their own; storyline "linear on paper, quadratic in practice" (§1, W2).
 
 ---
 
@@ -296,9 +287,6 @@ The rubric gives 9 of 81 points for it (3 criteria × weight 1). Without it the 
 - [ ] Mention tools used at work (Helvetia / employers of A and C), if any, and why they are used there.
 - [ ] PDF `M450_LB3_<Klasse>_<Name1>_<Name2>_<Name3>.pdf`, sent at the latest 45 min before the end of the last lesson.
 
-**Presentation**
-- [ ] Held before the last lesson, not in the last week.
-
 **Code**
 - [ ] `.\mvnw.cmd verify` green, PIT still 100 %.
 - [ ] Benchmarks and timing tests excluded from the normal build and from PIT.
@@ -309,5 +297,5 @@ The rubric gives 9 of 81 points for it (3 criteria × weight 1). Without it the 
 
 - Class name for the file name and the e-mail subject: `<Klasse>` = ?
 - Date of the last lesson (deadline): ?
-- Presentation date (not in the last week) and time limit: ?
+- Presentation: do we hold one? If yes: date (not in the last week), length, who presents what.
 - Which machine is the measuring machine?
